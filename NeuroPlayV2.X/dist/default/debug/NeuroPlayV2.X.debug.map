@@ -4,11 +4,11 @@ Tool Name:
   c:\program files\microchip\xc16\v2.10\bin\bin\..\bin/elf-ld.exe
 
 Command:
-  -TC:\\Users\\jonas\\AppData\\Local\\Temp\\tmp00007be0.00 \
-  -TC:\\Users\\jonas\\AppData\\Local\\Temp\\tmp00007be0.01 \
-  -TC:\\Users\\jonas\\AppData\\Local\\Temp\\tmp00007be0.02 \
-  -TC:\\Users\\jonas\\AppData\\Local\\Temp\\tmp00007be0.03 \
-  -TC:\\Users\\jonas\\AppData\\Local\\Temp\\tmp00007be0.04 \
+  -TC:\\Users\\jonas\\AppData\\Local\\Temp\\tmp000094e4.00 \
+  -TC:\\Users\\jonas\\AppData\\Local\\Temp\\tmp000094e4.01 \
+  -TC:\\Users\\jonas\\AppData\\Local\\Temp\\tmp000094e4.02 \
+  -TC:\\Users\\jonas\\AppData\\Local\\Temp\\tmp000094e4.03 \
+  -TC:\\Users\\jonas\\AppData\\Local\\Temp\\tmp000094e4.04 \
   -p24FJ64GA002 \
   --mdfp=C:/Program Files/Microchip/MPLABX/v6.35/packs/Microchip/PIC24F-GA-GB_DFP/1.11.479/xc16 \
   -o \
@@ -90,11 +90,11 @@ section                    address   length (PC units)   length (bytes) (dec)
 -------                    -------   -----------------   --------------------
 .text                        0x200               0x1ba           0x297  (663)
 .const                       0x3ba               0x1d6           0x2c1  (705)
-.text                        0x590              0x122a          0x1b3f  (6975)
-.dinit                      0x17ba                0x52            0x7b  (123)
-.init.delay32               0x180c                0x1c            0x2a  (42)
+.text                        0x590              0x12a4          0x1bf6  (7158)
+.dinit                      0x1834                0x54            0x7e  (126)
+.init.delay32               0x1888                0x1c            0x2a  (42)
 
-                 Total "program" memory used (bytes):         0x213c  (8508) 13%
+                 Total "program" memory used (bytes):         0x21f6  (8694) 13%
 
 
 "data" Memory  [Origin = 0x800, Length = 0x2000]
@@ -106,13 +106,13 @@ reserve_data_0x820           0x820                 0x2             0x2  (2)
 reserve_data_0x822           0x822                 0x2             0x2  (2)
 reserve_data_0x824           0x824                 0x2             0x2  (2)
 reserve_data_0x826           0x826                0x2a            0x2a  (42)
-.nbss                        0x850                   0            0x48  (72)
-.ndata                       0x898                   0             0x6  (6)
-.nbss                        0x89e                   0             0x8  (8)
-.ndata                       0x8a6                   0             0x4  (4)
-.bss                         0x8aa                   0           0xc00  (3072)
+.nbss                        0x850                   0            0x3e  (62)
+.ndata                       0x88e                   0             0xa  (10)
+.nbss                        0x898                   0             0xc  (12)
+.ndata                       0x8a4                   0             0x2  (2)
+.bss                         0x8a6                   0           0x800  (2048)
 
-                 Total "data" memory used (bytes):          0xcaa  (3242) 39%
+                 Total "data" memory used (bytes):          0x8a6  (2214) 27%
 
 
 Dynamic Memory Usage
@@ -120,9 +120,9 @@ Dynamic Memory Usage
 region                     address                      maximum length  (dec)
 ------                     -------                      ---------------------
 heap                             0                                   0  (0)
-stack                       0x14aa                              0x1356  (4950)
+stack                       0x10a6                              0x175a  (5978)
 
-                 Maximum dynamic memory (bytes):         0x1356  (4950)
+                 Maximum dynamic memory (bytes):         0x175a  (5978)
 
 Info: Project is using a large data memory model when small data memory model is sufficient.
 
@@ -138,30 +138,30 @@ External Symbols in Data Memory (by address):
                     0x0884                  _neuroplay_current_state
                     0x0886                  _short_press_count
                     0x088a                  _long_press_count
-                    0x088e                  _system_time_ms
-                    0x0892                  _application_updates
-                    0x0896                  _last_delta_ms
-                    0x0898                  _current_length
-                    0x089a                  _current_level
-                    0x089c                  _current_interval
+                    0x088e                  _current_length
+                    0x0890                  _current_level
+                    0x0892                  _current_interval
+                    0x08a0                  _oled_detected
+                    0x08a1                  _detected_address
+                    0x08a2                  _test_stage
 
 External Symbols in Data Memory (by name):
 
-                    0x0892                  _application_updates
-                    0x089c                  _current_interval
-                    0x0898                  _current_length
-                    0x089a                  _current_level
+                    0x0892                  _current_interval
+                    0x088e                  _current_length
+                    0x0890                  _current_level
                     0x087c                  _current_score
                     0x0880                  _current_state
+                    0x08a1                  _detected_address
                     0x087e                  _game_finished
                     0x087f                  _game_victory
-                    0x0896                  _last_delta_ms
                     0x088a                  _long_press_count
                     0x0884                  _neuroplay_current_state
+                    0x08a0                  _oled_detected
                     0x0886                  _short_press_count
                     0x0866                  _snake_current_direction
                     0x0864                  _snake_input
-                    0x088e                  _system_time_ms
+                    0x08a2                  _test_stage
 
 External Symbols in Program Memory (by address):
 
@@ -192,54 +192,54 @@ External Symbols in Program Memory (by address):
                   0x000a20                  _gfx_fill_rect
                   0x000a66                  _gfx_draw_border
                   0x000a9c                  _gfx_draw_cell_inset
-                  0x000bfe                  _gfx_draw_text
-                  0x000c92                  _gfx_draw_hud
-                  0x000ed8                  _snake_app_init
-                  0x000efa                  _snake_app_update
-                  0x000fa4                  _snake_app_get_state
-                  0x000fac                  _snake_app_get_high_score
-                  0x000fb4                  _oled_command
-                  0x000fcc                  _oled_init
-                  0x00103e                  _oled_clear
-                  0x001050                  _oled_fill
-                  0x001066                  _oled_draw_pixel
-                  0x0010fc                  _oled_fill_rect
-                  0x00115e                  _oled_update
-                  0x0011ce                  _joystick_init
-                  0x00123c                  _joystick_read_x
-                  0x001246                  _joystick_read_y
-                  0x001250                  _joystick_read_button
-                  0x001266                  _joystick_get_direction
-                  0x0012c6                  _joystick_poll_button
-                  0x001384                  _joystick_button_pressed
-                  0x001394                  _joystick_button_long_pressed
-                  0x0013a4                  _joystick_button_held
-                  0x0013ac                  _joystick_button_hold_time
-                  0x001432                  _menu_init
-                  0x00143c                  _menu_update
-                  0x001492                  _menu_draw
-                  0x0014f6                  _menu_get_selected
-                  0x0014fe                  _menu_draw_unavailable
-                  0x001574                  _neuroplay_init
-                  0x001588                  _neuroplay_update
-                  0x00160c                  _neuroplay_get_state
-                  0x00162e                  _i2c_init
-                  0x001644                  _i2c_start
-                  0x001658                  _i2c_stop
-                  0x00166c                  _i2c_write
-                  0x001698                  _i2c_probe
-                  0x0016ae                  _timer_init
-                  0x0016de                  _timer_millis
-                  0x00170c                  _timer_elapsed
-                  0x00171c                  _timer_expired
-                  0x00173e                  _main
-                  0x00180c                  ___delay32
+                  0x000c00                  _gfx_draw_text
+                  0x000c94                  _gfx_draw_hud
+                  0x000eda                  _snake_app_init
+                  0x000efc                  _snake_app_update
+                  0x000fa6                  _snake_app_get_state
+                  0x000fae                  _snake_app_get_high_score
+                  0x000fb6                  _oled_command
+                  0x000fd0                  _oled_init
+                  0x00106c                  _oled_clear
+                  0x00107e                  _oled_fill
+                  0x001094                  _oled_draw_pixel
+                  0x00112c                  _oled_fill_rect
+                  0x00118e                  _oled_update
+                  0x001200                  _joystick_init
+                  0x00126e                  _joystick_read_x
+                  0x001278                  _joystick_read_y
+                  0x001282                  _joystick_read_button
+                  0x001298                  _joystick_get_direction
+                  0x0012f8                  _joystick_poll_button
+                  0x0013b6                  _joystick_button_pressed
+                  0x0013c6                  _joystick_button_long_pressed
+                  0x0013d6                  _joystick_button_held
+                  0x0013de                  _joystick_button_hold_time
+                  0x001464                  _menu_init
+                  0x00146e                  _menu_update
+                  0x0014c4                  _menu_draw
+                  0x001528                  _menu_get_selected
+                  0x001530                  _menu_draw_unavailable
+                  0x0015a6                  _neuroplay_init
+                  0x0015ba                  _neuroplay_update
+                  0x00163e                  _neuroplay_get_state
+                  0x001646                  _main
+                  0x001724                  _i2c_init
+                  0x00173a                  _i2c_start
+                  0x00174e                  _i2c_stop
+                  0x001762                  _i2c_write
+                  0x00178e                  _i2c_probe
+                  0x0017a4                  _timer_init
+                  0x0017d4                  _timer_millis
+                  0x001802                  _timer_elapsed
+                  0x001812                  _timer_expired
+                  0x001888                  ___delay32
 
 External Symbols in Program Memory (by name):
 
                   0x0002e0                  __DefaultInterrupt
                   0x0002c8                  __T1Interrupt
-                  0x00180c                  ___delay32
+                  0x001888                  ___delay32
                   0x0003ae                  ___mulp32eds3
                   0x0003ae                  ___mulp32peds3
                   0x0003ae                  ___mulsi3
@@ -251,47 +251,47 @@ External Symbols in Program Memory (by name):
                   0x000a66                  _gfx_draw_border
                   0x0009be                  _gfx_draw_cell
                   0x000a9c                  _gfx_draw_cell_inset
-                  0x000c92                  _gfx_draw_hud
-                  0x000bfe                  _gfx_draw_text
+                  0x000c94                  _gfx_draw_hud
+                  0x000c00                  _gfx_draw_text
                   0x000a20                  _gfx_fill_rect
                   0x0009a6                  _gfx_init
                   0x0009b6                  _gfx_update
-                  0x00162e                  _i2c_init
-                  0x001698                  _i2c_probe
-                  0x001644                  _i2c_start
-                  0x001658                  _i2c_stop
-                  0x00166c                  _i2c_write
-                  0x0013a4                  _joystick_button_held
-                  0x0013ac                  _joystick_button_hold_time
-                  0x001394                  _joystick_button_long_pressed
-                  0x001384                  _joystick_button_pressed
-                  0x001266                  _joystick_get_direction
-                  0x0011ce                  _joystick_init
-                  0x0012c6                  _joystick_poll_button
-                  0x001250                  _joystick_read_button
-                  0x00123c                  _joystick_read_x
-                  0x001246                  _joystick_read_y
-                  0x00173e                  _main
+                  0x001724                  _i2c_init
+                  0x00178e                  _i2c_probe
+                  0x00173a                  _i2c_start
+                  0x00174e                  _i2c_stop
+                  0x001762                  _i2c_write
+                  0x0013d6                  _joystick_button_held
+                  0x0013de                  _joystick_button_hold_time
+                  0x0013c6                  _joystick_button_long_pressed
+                  0x0013b6                  _joystick_button_pressed
+                  0x001298                  _joystick_get_direction
+                  0x001200                  _joystick_init
+                  0x0012f8                  _joystick_poll_button
+                  0x001282                  _joystick_read_button
+                  0x00126e                  _joystick_read_x
+                  0x001278                  _joystick_read_y
+                  0x001646                  _main
                   0x0002e6                  _memset
-                  0x001492                  _menu_draw
-                  0x0014fe                  _menu_draw_unavailable
-                  0x0014f6                  _menu_get_selected
-                  0x001432                  _menu_init
-                  0x00143c                  _menu_update
-                  0x00160c                  _neuroplay_get_state
-                  0x001574                  _neuroplay_init
-                  0x001588                  _neuroplay_update
-                  0x00103e                  _oled_clear
-                  0x000fb4                  _oled_command
-                  0x001066                  _oled_draw_pixel
-                  0x001050                  _oled_fill
-                  0x0010fc                  _oled_fill_rect
-                  0x000fcc                  _oled_init
-                  0x00115e                  _oled_update
-                  0x000fac                  _snake_app_get_high_score
-                  0x000fa4                  _snake_app_get_state
-                  0x000ed8                  _snake_app_init
-                  0x000efa                  _snake_app_update
+                  0x0014c4                  _menu_draw
+                  0x001530                  _menu_draw_unavailable
+                  0x001528                  _menu_get_selected
+                  0x001464                  _menu_init
+                  0x00146e                  _menu_update
+                  0x00163e                  _neuroplay_get_state
+                  0x0015a6                  _neuroplay_init
+                  0x0015ba                  _neuroplay_update
+                  0x00106c                  _oled_clear
+                  0x000fb6                  _oled_command
+                  0x001094                  _oled_draw_pixel
+                  0x00107e                  _oled_fill
+                  0x00112c                  _oled_fill_rect
+                  0x000fd0                  _oled_init
+                  0x00118e                  _oled_update
+                  0x000fae                  _snake_app_get_high_score
+                  0x000fa6                  _snake_app_get_state
+                  0x000eda                  _snake_app_init
+                  0x000efc                  _snake_app_update
                   0x0008da                  _snake_draw
                   0x000984                  _snake_get_interval
                   0x00096a                  _snake_get_length
@@ -302,10 +302,10 @@ External Symbols in Program Memory (by name):
                   0x00095a                  _snake_is_won
                   0x0006c2                  _snake_process_input
                   0x00077c                  _snake_update
-                  0x00170c                  _timer_elapsed
-                  0x00171c                  _timer_expired
-                  0x0016ae                  _timer_init
-                  0x0016de                  _timer_millis
+                  0x001802                  _timer_elapsed
+                  0x001812                  _timer_expired
+                  0x0017a4                  _timer_init
+                  0x0017d4                  _timer_millis
 
 Memory Configuration
 
@@ -423,22 +423,22 @@ __CONFIG1
 .comment
  *(.comment)
 
-.debug_info       0x000000       0x40c8
+.debug_info       0x000000       0x40bc
  *(.debug_info)
- .debug_info      0x000000        0x39a build/default/debug/drivers/oled.o
- .debug_info      0x00039a       0x1079 build/default/debug/drivers/joystick.o
- .debug_info      0x001413        0x77a build/default/debug/drivers/i2c.o
- .debug_info      0x001b8d        0x651 build/default/debug/games/snake.o
- .debug_info      0x0021de        0x5cc build/default/debug/games/snake_app.o
- .debug_info      0x0027aa        0x3e4 build/default/debug/system/menu.o
- .debug_info      0x002b8e        0x84f build/default/debug/system/timer.o
- .debug_info      0x0033dd        0x537 build/default/debug/system/graphics.o
- .debug_info      0x003914        0x3b8 build/default/debug/system/neuroplay.o
- .debug_info      0x003ccc        0x370 build/default/debug/main.o
- .debug_info      0x00403c         0x8c c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(mulsi3.XX_o)
+ .debug_info      0x000000        0x3b4 build/default/debug/drivers/oled.o
+ .debug_info      0x0003b4       0x1079 build/default/debug/drivers/joystick.o
+ .debug_info      0x00142d        0x77a build/default/debug/drivers/i2c.o
+ .debug_info      0x001ba7        0x651 build/default/debug/games/snake.o
+ .debug_info      0x0021f8        0x5cc build/default/debug/games/snake_app.o
+ .debug_info      0x0027c4        0x3e4 build/default/debug/system/menu.o
+ .debug_info      0x002ba8        0x84f build/default/debug/system/timer.o
+ .debug_info      0x0033f7        0x537 build/default/debug/system/graphics.o
+ .debug_info      0x00392e        0x3b8 build/default/debug/system/neuroplay.o
+ .debug_info      0x003ce6        0x34a build/default/debug/main.o
+ .debug_info      0x004030         0x8c c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(mulsi3.XX_o)
  *(.gnu.linkonce.wi.*)
 
-.debug_abbrev     0x000000        0xa9d
+.debug_abbrev     0x000000        0xa8c
  *(.debug_abbrev)
  .debug_abbrev    0x000000         0x88 build/default/debug/drivers/oled.o
  .debug_abbrev    0x000088        0x18c build/default/debug/drivers/joystick.o
@@ -450,23 +450,23 @@ __CONFIG1
  .debug_abbrev    0x000664        0x140 build/default/debug/system/timer.o
  .debug_abbrev    0x0007a4         0xf7 build/default/debug/system/graphics.o
  .debug_abbrev    0x00089b         0xf4 build/default/debug/system/neuroplay.o
- .debug_abbrev    0x00098f         0xfa build/default/debug/main.o
- .debug_abbrev    0x000a89         0x14 c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(mulsi3.XX_o)
+ .debug_abbrev    0x00098f         0xe9 build/default/debug/main.o
+ .debug_abbrev    0x000a78         0x14 c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(mulsi3.XX_o)
 
-.debug_line       0x000000        0xbf9
+.debug_line       0x000000        0xc0b
  *(.debug_line)
- .debug_line      0x000000         0xf1 build/default/debug/drivers/oled.o
- .debug_line      0x0000f1        0x186 build/default/debug/drivers/joystick.o
- .debug_line      0x000277        0x12b build/default/debug/drivers/i2c.o
- .debug_line      0x0003a2         0x1a build/default/debug/games/stop_the_watch.o
- .debug_line      0x0003bc        0x189 build/default/debug/games/snake.o
- .debug_line      0x000545        0x13f build/default/debug/games/snake_app.o
- .debug_line      0x000684        0x109 build/default/debug/system/menu.o
- .debug_line      0x00078d        0x13b build/default/debug/system/timer.o
- .debug_line      0x0008c8         0xfc build/default/debug/system/graphics.o
- .debug_line      0x0009c4         0xe0 build/default/debug/system/neuroplay.o
- .debug_line      0x000aa4        0x11b build/default/debug/main.o
- .debug_line      0x000bbf         0x3a c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(mulsi3.XX_o)
+ .debug_line      0x000000         0xf9 build/default/debug/drivers/oled.o
+ .debug_line      0x0000f9        0x186 build/default/debug/drivers/joystick.o
+ .debug_line      0x00027f        0x12b build/default/debug/drivers/i2c.o
+ .debug_line      0x0003aa         0x1a build/default/debug/games/stop_the_watch.o
+ .debug_line      0x0003c4        0x189 build/default/debug/games/snake.o
+ .debug_line      0x00054d        0x13f build/default/debug/games/snake_app.o
+ .debug_line      0x00068c        0x109 build/default/debug/system/menu.o
+ .debug_line      0x000795        0x13b build/default/debug/system/timer.o
+ .debug_line      0x0008d0         0xfd build/default/debug/system/graphics.o
+ .debug_line      0x0009cd         0xe0 build/default/debug/system/neuroplay.o
+ .debug_line      0x000aad        0x124 build/default/debug/main.o
+ .debug_line      0x000bd1         0x3a c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(mulsi3.XX_o)
 
 .debug_frame      0x000000        0x8ac
  *(.debug_frame)
@@ -481,7 +481,7 @@ __CONFIG1
  .debug_frame     0x0007e8         0x96 build/default/debug/system/neuroplay.o
  .debug_frame     0x00087e         0x2e build/default/debug/main.o
 
-.debug_str        0x000000        0x1bc
+.debug_str        0x000000        0x1b5
  *(.debug_str)
  .debug_str       0x000000         0x60 build/default/debug/drivers/joystick.o
  .debug_str       0x000060         0x2c build/default/debug/drivers/i2c.o
@@ -489,7 +489,7 @@ __CONFIG1
  .debug_str       0x0000b0         0x65 build/default/debug/games/snake_app.o
  .debug_str       0x000115         0x30 build/default/debug/system/timer.o
  .debug_str       0x000145         0x3b build/default/debug/system/neuroplay.o
- .debug_str       0x000180         0x3c build/default/debug/main.o
+ .debug_str       0x000180         0x35 build/default/debug/main.o
 
 .debug_loc
  *(.debug_loc)
@@ -498,7 +498,7 @@ __CONFIG1
  *(.debug_macinfo)
 
 .debug_pubnames
-                  0x000000        0x64e
+                  0x000000        0x647
  *(.debug_pubnames)
  .debug_pubnames
                   0x000000         0x85 build/default/debug/drivers/oled.o
@@ -519,7 +519,7 @@ __CONFIG1
  .debug_pubnames
                   0x00055d         0x99 build/default/debug/system/neuroplay.o
  .debug_pubnames
-                  0x0005f6         0x58 build/default/debug/main.o
+                  0x0005f6         0x51 build/default/debug/main.o
 
 .debug_ranges
  *(.debug_ranges)
@@ -1137,7 +1137,7 @@ LOAD default_isr
 LOAD data_init
 
 .debug_pubtypes
-                  0x000110        0x490
+                  0x000110        0x48f
  .debug_pubtypes
                   0x000110         0x2b build/default/debug/drivers/oled.o
  .debug_pubtypes
@@ -1157,44 +1157,44 @@ LOAD data_init
  .debug_pubtypes
                   0x0004fb         0x58 build/default/debug/system/neuroplay.o
  .debug_pubtypes
-                  0x000553         0x4d build/default/debug/main.o
+                  0x000553         0x4c build/default/debug/main.o
 
 __c30_signature
-                  0x0005a0         0x60
+                  0x00059f         0x60
  __c30_signature
-                  0x0005a0          0x6 build/default/debug/drivers/oled.o
+                  0x00059f          0x6 build/default/debug/drivers/oled.o
  __c30_signature
-                  0x0005a6          0x6 build/default/debug/drivers/joystick.o
+                  0x0005a5          0x6 build/default/debug/drivers/joystick.o
  __c30_signature
-                  0x0005ac          0x6 build/default/debug/drivers/i2c.o
+                  0x0005ab          0x6 build/default/debug/drivers/i2c.o
  __c30_signature
-                  0x0005b2          0x6 build/default/debug/games/stop_the_watch.o
+                  0x0005b1          0x6 build/default/debug/games/stop_the_watch.o
  __c30_signature
-                  0x0005b8          0x6 build/default/debug/games/snake.o
+                  0x0005b7          0x6 build/default/debug/games/snake.o
  __c30_signature
-                  0x0005be          0x6 build/default/debug/games/snake_app.o
+                  0x0005bd          0x6 build/default/debug/games/snake_app.o
  __c30_signature
-                  0x0005c4          0x6 build/default/debug/system/menu.o
+                  0x0005c3          0x6 build/default/debug/system/menu.o
  __c30_signature
-                  0x0005ca          0x6 build/default/debug/system/timer.o
+                  0x0005c9          0x6 build/default/debug/system/timer.o
  __c30_signature
-                  0x0005d0          0x6 build/default/debug/system/graphics.o
+                  0x0005cf          0x6 build/default/debug/system/graphics.o
  __c30_signature
-                  0x0005d6          0x6 build/default/debug/system/neuroplay.o
+                  0x0005d5          0x6 build/default/debug/system/neuroplay.o
  __c30_signature
-                  0x0005dc          0x6 build/default/debug/main.o
+                  0x0005db          0x6 build/default/debug/main.o
  __c30_signature
-                  0x0005e2          0x6 c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(crt0_standard.o)
+                  0x0005e1          0x6 c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(crt0_standard.o)
  __c30_signature
-                  0x0005e8          0x6 c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(data_init_standard.o)
+                  0x0005e7          0x6 c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(data_init_standard.o)
  __c30_signature
-                  0x0005ee          0x6 c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(delay32.Meo)
+                  0x0005ed          0x6 c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(delay32.Meo)
  __c30_signature
-                  0x0005f4          0x6 c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-elf.a(memset.XX_o)
+                  0x0005f3          0x6 c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-elf.a(memset.XX_o)
  __c30_signature
-                  0x0005fa          0x6 c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(mulsi3.XX_o)
+                  0x0005f9          0x6 c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(mulsi3.XX_o)
 
-.nbss               0x0850         0x48
+.nbss               0x0850         0x3e
  .nbss              0x0850         0x18 build/default/debug/games/snake.o
                     0x0864                  _snake_input
                     0x0866                  _snake_current_direction
@@ -1208,28 +1208,28 @@ __c30_signature
                     0x0884                  _neuroplay_current_state
                     0x0886                  _short_press_count
                     0x088a                  _long_press_count
- .nbss              0x088e          0xa build/default/debug/main.o
-                    0x088e                  _system_time_ms
-                    0x0892                  _application_updates
-                    0x0896                  _last_delta_ms
 
-.ndata              0x0898          0x6
- .ndata             0x0898          0x6 build/default/debug/games/snake_app.o
-                    0x0898                  _current_length
-                    0x089a                  _current_level
-                    0x089c                  _current_interval
+.ndata              0x088e          0xa
+ .ndata             0x088e          0x6 build/default/debug/games/snake_app.o
+                    0x088e                  _current_length
+                    0x0890                  _current_level
+                    0x0892                  _current_interval
+ .ndata             0x0894          0x4 build/default/debug/drivers/oled.o
 
-.nbss               0x089e          0x8
- .nbss              0x089e          0x4 build/default/debug/system/menu.o
- .nbss              0x08a2          0x4 build/default/debug/system/timer.o
+.nbss               0x0898          0xc
+ .nbss              0x0898          0x4 build/default/debug/system/menu.o
+ .nbss              0x089c          0x4 build/default/debug/system/timer.o
+ .nbss              0x08a0          0x4 build/default/debug/main.o
+                    0x08a0                  _oled_detected
+                    0x08a1                  _detected_address
+                    0x08a2                  _test_stage
 
-.ndata              0x08a6          0x4
- .ndata             0x08a6          0x2 build/default/debug/drivers/oled.o
- .ndata             0x08a8          0x2 build/default/debug/games/snake.o
+.ndata              0x08a4          0x2
+ .ndata             0x08a4          0x2 build/default/debug/games/snake.o
 
-.bss                0x08aa        0xc00
- .bss               0x08aa        0x800 build/default/debug/drivers/oled.o
- .bss               0x10aa        0x400 build/default/debug/games/snake.o
+.bss                0x08a6        0x800
+ .bss               0x08a6        0x400 build/default/debug/drivers/oled.o
+ .bss               0x0ca6        0x400 build/default/debug/games/snake.o
 
 .ivt._T1Interrupt
                   0x00001a          0x2
@@ -1248,7 +1248,7 @@ __c30_signature
  .const             0x847a         0x92 build/default/debug/games/snake_app.o
  .const             0x850c         0x84 build/default/debug/system/menu.o
 
-.text             0x000590       0x122a
+.text             0x000590       0x12a4
  .text            0x000590        0x416 build/default/debug/games/snake.o
                   0x000666                  _snake_init
                   0x0006c2                  _snake_process_input
@@ -1260,7 +1260,7 @@ __c30_signature
                   0x00096a                  _snake_get_length
                   0x000972                  _snake_get_level
                   0x000984                  _snake_get_interval
- .text            0x0009a6        0x326 build/default/debug/system/graphics.o
+ .text            0x0009a6        0x328 build/default/debug/system/graphics.o
                   0x0009a6                  _gfx_init
                   0x0009ae                  _gfx_clear
                   0x0009b6                  _gfx_update
@@ -1268,59 +1268,59 @@ __c30_signature
                   0x000a20                  _gfx_fill_rect
                   0x000a66                  _gfx_draw_border
                   0x000a9c                  _gfx_draw_cell_inset
-                  0x000bfe                  _gfx_draw_text
-                  0x000c92                  _gfx_draw_hud
- .text            0x000ccc        0x2e8 build/default/debug/games/snake_app.o
-                  0x000ed8                  _snake_app_init
-                  0x000efa                  _snake_app_update
-                  0x000fa4                  _snake_app_get_state
-                  0x000fac                  _snake_app_get_high_score
- .text            0x000fb4        0x21a build/default/debug/drivers/oled.o
-                  0x000fb4                  _oled_command
-                  0x000fcc                  _oled_init
-                  0x00103e                  _oled_clear
-                  0x001050                  _oled_fill
-                  0x001066                  _oled_draw_pixel
-                  0x0010fc                  _oled_fill_rect
-                  0x00115e                  _oled_update
- .text            0x0011ce        0x20e build/default/debug/drivers/joystick.o
-                  0x0011ce                  _joystick_init
-                  0x00123c                  _joystick_read_x
-                  0x001246                  _joystick_read_y
-                  0x001250                  _joystick_read_button
-                  0x001266                  _joystick_get_direction
-                  0x0012c6                  _joystick_poll_button
-                  0x001384                  _joystick_button_pressed
-                  0x001394                  _joystick_button_long_pressed
-                  0x0013a4                  _joystick_button_held
-                  0x0013ac                  _joystick_button_hold_time
- .text            0x0013dc        0x162 build/default/debug/system/menu.o
-                  0x001432                  _menu_init
-                  0x00143c                  _menu_update
-                  0x001492                  _menu_draw
-                  0x0014f6                  _menu_get_selected
-                  0x0014fe                  _menu_draw_unavailable
- .text            0x00153e         0xd6 build/default/debug/system/neuroplay.o
-                  0x001574                  _neuroplay_init
-                  0x001588                  _neuroplay_update
-                  0x00160c                  _neuroplay_get_state
- .text            0x001614         0x9a build/default/debug/drivers/i2c.o
-                  0x00162e                  _i2c_init
-                  0x001644                  _i2c_start
-                  0x001658                  _i2c_stop
-                  0x00166c                  _i2c_write
-                  0x001698                  _i2c_probe
- .text            0x0016ae         0x90 build/default/debug/system/timer.o
-                  0x0016ae                  _timer_init
-                  0x0016de                  _timer_millis
-                  0x00170c                  _timer_elapsed
-                  0x00171c                  _timer_expired
- .text            0x00173e         0x7c build/default/debug/main.o
-                  0x00173e                  _main
+                  0x000c00                  _gfx_draw_text
+                  0x000c94                  _gfx_draw_hud
+ .text            0x000cce        0x2e8 build/default/debug/games/snake_app.o
+                  0x000eda                  _snake_app_init
+                  0x000efc                  _snake_app_update
+                  0x000fa6                  _snake_app_get_state
+                  0x000fae                  _snake_app_get_high_score
+ .text            0x000fb6        0x24a build/default/debug/drivers/oled.o
+                  0x000fb6                  _oled_command
+                  0x000fd0                  _oled_init
+                  0x00106c                  _oled_clear
+                  0x00107e                  _oled_fill
+                  0x001094                  _oled_draw_pixel
+                  0x00112c                  _oled_fill_rect
+                  0x00118e                  _oled_update
+ .text            0x001200        0x20e build/default/debug/drivers/joystick.o
+                  0x001200                  _joystick_init
+                  0x00126e                  _joystick_read_x
+                  0x001278                  _joystick_read_y
+                  0x001282                  _joystick_read_button
+                  0x001298                  _joystick_get_direction
+                  0x0012f8                  _joystick_poll_button
+                  0x0013b6                  _joystick_button_pressed
+                  0x0013c6                  _joystick_button_long_pressed
+                  0x0013d6                  _joystick_button_held
+                  0x0013de                  _joystick_button_hold_time
+ .text            0x00140e        0x162 build/default/debug/system/menu.o
+                  0x001464                  _menu_init
+                  0x00146e                  _menu_update
+                  0x0014c4                  _menu_draw
+                  0x001528                  _menu_get_selected
+                  0x001530                  _menu_draw_unavailable
+ .text            0x001570         0xd6 build/default/debug/system/neuroplay.o
+                  0x0015a6                  _neuroplay_init
+                  0x0015ba                  _neuroplay_update
+                  0x00163e                  _neuroplay_get_state
+ .text            0x001646         0xc4 build/default/debug/main.o
+                  0x001646                  _main
+ .text            0x00170a         0x9a build/default/debug/drivers/i2c.o
+                  0x001724                  _i2c_init
+                  0x00173a                  _i2c_start
+                  0x00174e                  _i2c_stop
+                  0x001762                  _i2c_write
+                  0x00178e                  _i2c_probe
+ .text            0x0017a4         0x90 build/default/debug/system/timer.o
+                  0x0017a4                  _timer_init
+                  0x0017d4                  _timer_millis
+                  0x001802                  _timer_elapsed
+                  0x001812                  _timer_expired
 
-.dinit            0x0017ba         0x52
- .dinit           0x0017ba         0x52 data_init
+.dinit            0x001834         0x54
+ .dinit           0x001834         0x54 data_init
 
-.init.delay32     0x00180c         0x1c
- .init.delay32    0x00180c         0x1c c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(delay32.Meo)
-                  0x00180c                  ___delay32
+.init.delay32     0x001888         0x1c
+ .init.delay32    0x001888         0x1c c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(delay32.Meo)
+                  0x001888                  ___delay32

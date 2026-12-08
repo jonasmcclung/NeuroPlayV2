@@ -1,12 +1,5 @@
-build/default/debug/main.o: main.c drivers/joystick.h drivers/i2c.h \
- system/graphics.h system/timer.h system/neuroplay.h
-
-drivers/joystick.h:
+build/default/debug/main.o: main.c drivers/i2c.h drivers/oled.h
 
 drivers/i2c.h:
 
-system/graphics.h:
-
-system/timer.h:
-
-system/neuroplay.h:
+drivers/oled.h:

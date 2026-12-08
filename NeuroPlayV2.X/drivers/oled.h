@@ -1,11 +1,12 @@
+
 #ifndef OLED_H
 #define OLED_H
 
 #include <stdint.h>
 
-#define OLED_ADDRESS 0x3D
+#define OLED_ADDRESS 0x3C
 #define OLED_WIDTH   128
-#define OLED_HEIGHT  128
+#define OLED_HEIGHT  64
 
 #define OLED_BLACK   0
 #define OLED_WHITE   1
