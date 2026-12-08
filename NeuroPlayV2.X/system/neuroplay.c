@@ -11,6 +11,7 @@
 #include "../games/Memorygameheader.h"
 #include "../games/reaction.h"
 #include "../games/quickdraw.h"
+#include "../games/directional.h"
 
 static NeuroPlayState console_state;
 
@@ -63,6 +64,11 @@ static void launch_selected_game(void)
         case MENU_QUICKDRAW:
             console_state = NEUROPLAY_STATE_QUICKDRAW;
             quickdraw_init();
+            break;
+
+        case MENU_DIRECTIONAL:
+            console_state = NEUROPLAY_STATE_DIRECTIONAL;
+            directional_init();
             break;
 
         case MENU_STOP_THE_WATCH:
@@ -124,6 +130,8 @@ void neuroplay_update(uint16_t delta_ms)
                 reaction_exit();
             if (console_state == NEUROPLAY_STATE_QUICKDRAW)
                 quickdraw_exit();
+            if (console_state == NEUROPLAY_STATE_DIRECTIONAL)
+                directional_exit();
 
             return_to_menu();
         }
@@ -163,6 +171,10 @@ void neuroplay_update(uint16_t delta_ms)
 
         case NEUROPLAY_STATE_QUICKDRAW:
             quickdraw_update(short_press);
+            break;
+
+        case NEUROPLAY_STATE_DIRECTIONAL:
+            directional_update(short_press);
             break;
 
         case NEUROPLAY_STATE_MEMORY:

@@ -11,6 +11,7 @@ typedef enum
     MENU_HARDWARE_TEST,
     MENU_REACTION,
     MENU_QUICKDRAW,
+    MENU_DIRECTIONAL,
     MENU_GAME_COUNT
 } MenuGame;
 

@@ -12,7 +12,8 @@ static const char * const game_names[MENU_GAME_COUNT] =
     "MEMORY GAME",
     "HARDWARE TEST",
     "REACTION TIME",
-    "QUICK DRAW"
+    "QUICK DRAW",
+    "DIRECTIONAL REACTION"
 };
 
 static MenuGame selected_game = MENU_SNAKE;

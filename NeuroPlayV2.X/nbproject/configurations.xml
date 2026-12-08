@@ -20,6 +20,7 @@
         <itemPath>games/Memorygameheader.h</itemPath>
         <itemPath>games/reaction.h</itemPath>
         <itemPath>games/quickdraw.h</itemPath>
+        <itemPath>games/directional.h</itemPath>
       </logicalFolder>
       <logicalFolder name="f3" displayName="system" projectFiles="true">
         <itemPath>system/menu.h</itemPath>
@@ -59,6 +60,7 @@
         <itemPath>games/Memorygame.c</itemPath>
         <itemPath>games/reaction.c</itemPath>
         <itemPath>games/quickdraw.c</itemPath>
+        <itemPath>games/directional.c</itemPath>
       </logicalFolder>
       <logicalFolder name="f3" displayName="system" projectFiles="true">
         <itemPath>system/menu.c</itemPath>
