@@ -51,17 +51,17 @@ OBJECTDIR=build/${CND_CONF}/${IMAGE_TYPE}
 DISTDIR=dist/${CND_CONF}/${IMAGE_TYPE}
 
 # Source Files Quoted if spaced
-SOURCEFILES_QUOTED_IF_SPACED=drivers/oled.c drivers/joystick.c drivers/i2c.c games/stop_the_watch.c games/snake.c games/snake_app.c system/menu.c system/timer.c system/graphics.c system/neuroplay.c main.c drivers/buttons.c drivers/leds.c system/hardware_test.c drivers/neopixel.c
+SOURCEFILES_QUOTED_IF_SPACED=drivers/oled.c drivers/joystick.c drivers/i2c.c games/stop_the_watch.c games/snake.c games/snake_app.c system/menu.c system/timer.c system/graphics.c system/neuroplay.c main.c drivers/buttons.c drivers/leds.c system/hardware_test.c drivers/neopixel.c drivers/buzzer.c games/Memorygame.c
 
 # Object Files Quoted if spaced
-OBJECTFILES_QUOTED_IF_SPACED=${OBJECTDIR}/drivers/oled.o ${OBJECTDIR}/drivers/joystick.o ${OBJECTDIR}/drivers/i2c.o ${OBJECTDIR}/games/stop_the_watch.o ${OBJECTDIR}/games/snake.o ${OBJECTDIR}/games/snake_app.o ${OBJECTDIR}/system/menu.o ${OBJECTDIR}/system/timer.o ${OBJECTDIR}/system/graphics.o ${OBJECTDIR}/system/neuroplay.o ${OBJECTDIR}/main.o ${OBJECTDIR}/drivers/buttons.o ${OBJECTDIR}/drivers/leds.o ${OBJECTDIR}/system/hardware_test.o ${OBJECTDIR}/drivers/neopixel.o
-POSSIBLE_DEPFILES=${OBJECTDIR}/drivers/oled.o.d ${OBJECTDIR}/drivers/joystick.o.d ${OBJECTDIR}/drivers/i2c.o.d ${OBJECTDIR}/games/stop_the_watch.o.d ${OBJECTDIR}/games/snake.o.d ${OBJECTDIR}/games/snake_app.o.d ${OBJECTDIR}/system/menu.o.d ${OBJECTDIR}/system/timer.o.d ${OBJECTDIR}/system/graphics.o.d ${OBJECTDIR}/system/neuroplay.o.d ${OBJECTDIR}/main.o.d ${OBJECTDIR}/drivers/buttons.o.d ${OBJECTDIR}/drivers/leds.o.d ${OBJECTDIR}/system/hardware_test.o.d ${OBJECTDIR}/drivers/neopixel.o.d
+OBJECTFILES_QUOTED_IF_SPACED=${OBJECTDIR}/drivers/oled.o ${OBJECTDIR}/drivers/joystick.o ${OBJECTDIR}/drivers/i2c.o ${OBJECTDIR}/games/stop_the_watch.o ${OBJECTDIR}/games/snake.o ${OBJECTDIR}/games/snake_app.o ${OBJECTDIR}/system/menu.o ${OBJECTDIR}/system/timer.o ${OBJECTDIR}/system/graphics.o ${OBJECTDIR}/system/neuroplay.o ${OBJECTDIR}/main.o ${OBJECTDIR}/drivers/buttons.o ${OBJECTDIR}/drivers/leds.o ${OBJECTDIR}/system/hardware_test.o ${OBJECTDIR}/drivers/neopixel.o ${OBJECTDIR}/drivers/buzzer.o ${OBJECTDIR}/games/Memorygame.o
+POSSIBLE_DEPFILES=${OBJECTDIR}/drivers/oled.o.d ${OBJECTDIR}/drivers/joystick.o.d ${OBJECTDIR}/drivers/i2c.o.d ${OBJECTDIR}/games/stop_the_watch.o.d ${OBJECTDIR}/games/snake.o.d ${OBJECTDIR}/games/snake_app.o.d ${OBJECTDIR}/system/menu.o.d ${OBJECTDIR}/system/timer.o.d ${OBJECTDIR}/system/graphics.o.d ${OBJECTDIR}/system/neuroplay.o.d ${OBJECTDIR}/main.o.d ${OBJECTDIR}/drivers/buttons.o.d ${OBJECTDIR}/drivers/leds.o.d ${OBJECTDIR}/system/hardware_test.o.d ${OBJECTDIR}/drivers/neopixel.o.d ${OBJECTDIR}/drivers/buzzer.o.d ${OBJECTDIR}/games/Memorygame.o.d
 
 # Object Files
-OBJECTFILES=${OBJECTDIR}/drivers/oled.o ${OBJECTDIR}/drivers/joystick.o ${OBJECTDIR}/drivers/i2c.o ${OBJECTDIR}/games/stop_the_watch.o ${OBJECTDIR}/games/snake.o ${OBJECTDIR}/games/snake_app.o ${OBJECTDIR}/system/menu.o ${OBJECTDIR}/system/timer.o ${OBJECTDIR}/system/graphics.o ${OBJECTDIR}/system/neuroplay.o ${OBJECTDIR}/main.o ${OBJECTDIR}/drivers/buttons.o ${OBJECTDIR}/drivers/leds.o ${OBJECTDIR}/system/hardware_test.o ${OBJECTDIR}/drivers/neopixel.o
+OBJECTFILES=${OBJECTDIR}/drivers/oled.o ${OBJECTDIR}/drivers/joystick.o ${OBJECTDIR}/drivers/i2c.o ${OBJECTDIR}/games/stop_the_watch.o ${OBJECTDIR}/games/snake.o ${OBJECTDIR}/games/snake_app.o ${OBJECTDIR}/system/menu.o ${OBJECTDIR}/system/timer.o ${OBJECTDIR}/system/graphics.o ${OBJECTDIR}/system/neuroplay.o ${OBJECTDIR}/main.o ${OBJECTDIR}/drivers/buttons.o ${OBJECTDIR}/drivers/leds.o ${OBJECTDIR}/system/hardware_test.o ${OBJECTDIR}/drivers/neopixel.o ${OBJECTDIR}/drivers/buzzer.o ${OBJECTDIR}/games/Memorygame.o
 
 # Source Files
-SOURCEFILES=drivers/oled.c drivers/joystick.c drivers/i2c.c games/stop_the_watch.c games/snake.c games/snake_app.c system/menu.c system/timer.c system/graphics.c system/neuroplay.c main.c drivers/buttons.c drivers/leds.c system/hardware_test.c drivers/neopixel.c
+SOURCEFILES=drivers/oled.c drivers/joystick.c drivers/i2c.c games/stop_the_watch.c games/snake.c games/snake_app.c system/menu.c system/timer.c system/graphics.c system/neuroplay.c main.c drivers/buttons.c drivers/leds.c system/hardware_test.c drivers/neopixel.c drivers/buzzer.c games/Memorygame.c
 
 
 
@@ -179,6 +179,18 @@ ${OBJECTDIR}/drivers/neopixel.o: drivers/neopixel.c  .generated_files/flags/defa
 	@${RM} ${OBJECTDIR}/drivers/neopixel.o 
 	${MP_CC} $(MP_EXTRA_CC_PRE)  drivers/neopixel.c  -o ${OBJECTDIR}/drivers/neopixel.o  -c -mcpu=$(MP_PROCESSOR_OPTION)  -MP -MMD -MF "${OBJECTDIR}/drivers/neopixel.o.d"      -g -D__DEBUG -D__MPLAB_DEBUGGER_SNAP=1    -omf=elf -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -O0 -msmart-io=1 -Wall -msfr-warn=off    -mdfp="${DFP_DIR}/xc16"
 	
+${OBJECTDIR}/drivers/buzzer.o: drivers/buzzer.c  .generated_files/flags/default/1bacdd5f1c6beb46d2fd65ee92c43f628f1c2928 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+	@${MKDIR} "${OBJECTDIR}/drivers" 
+	@${RM} ${OBJECTDIR}/drivers/buzzer.o.d 
+	@${RM} ${OBJECTDIR}/drivers/buzzer.o 
+	${MP_CC} $(MP_EXTRA_CC_PRE)  drivers/buzzer.c  -o ${OBJECTDIR}/drivers/buzzer.o  -c -mcpu=$(MP_PROCESSOR_OPTION)  -MP -MMD -MF "${OBJECTDIR}/drivers/buzzer.o.d"      -g -D__DEBUG -D__MPLAB_DEBUGGER_SNAP=1    -omf=elf -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -O0 -msmart-io=1 -Wall -msfr-warn=off    -mdfp="${DFP_DIR}/xc16"
+	
+${OBJECTDIR}/games/Memorygame.o: games/Memorygame.c  .generated_files/flags/default/c620993da667dc45d7c52cdd754aaf292b952a07 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+	@${MKDIR} "${OBJECTDIR}/games" 
+	@${RM} ${OBJECTDIR}/games/Memorygame.o.d 
+	@${RM} ${OBJECTDIR}/games/Memorygame.o 
+	${MP_CC} $(MP_EXTRA_CC_PRE)  games/Memorygame.c  -o ${OBJECTDIR}/games/Memorygame.o  -c -mcpu=$(MP_PROCESSOR_OPTION)  -MP -MMD -MF "${OBJECTDIR}/games/Memorygame.o.d"      -g -D__DEBUG -D__MPLAB_DEBUGGER_SNAP=1    -omf=elf -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -O0 -msmart-io=1 -Wall -msfr-warn=off    -mdfp="${DFP_DIR}/xc16"
+	
 else
 ${OBJECTDIR}/drivers/oled.o: drivers/oled.c  .generated_files/flags/default/393bd4dc23c4b82fc1ba341b1630b35481ad950d .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
 	@${MKDIR} "${OBJECTDIR}/drivers" 
@@ -269,6 +281,18 @@ ${OBJECTDIR}/drivers/neopixel.o: drivers/neopixel.c  .generated_files/flags/defa
 	@${RM} ${OBJECTDIR}/drivers/neopixel.o.d 
 	@${RM} ${OBJECTDIR}/drivers/neopixel.o 
 	${MP_CC} $(MP_EXTRA_CC_PRE)  drivers/neopixel.c  -o ${OBJECTDIR}/drivers/neopixel.o  -c -mcpu=$(MP_PROCESSOR_OPTION)  -MP -MMD -MF "${OBJECTDIR}/drivers/neopixel.o.d"        -g -omf=elf -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -O0 -msmart-io=1 -Wall -msfr-warn=off    -mdfp="${DFP_DIR}/xc16"
+	
+${OBJECTDIR}/drivers/buzzer.o: drivers/buzzer.c  .generated_files/flags/default/5f356acd27c3bd671ddb603840f1f9af1f5b21de .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+	@${MKDIR} "${OBJECTDIR}/drivers" 
+	@${RM} ${OBJECTDIR}/drivers/buzzer.o.d 
+	@${RM} ${OBJECTDIR}/drivers/buzzer.o 
+	${MP_CC} $(MP_EXTRA_CC_PRE)  drivers/buzzer.c  -o ${OBJECTDIR}/drivers/buzzer.o  -c -mcpu=$(MP_PROCESSOR_OPTION)  -MP -MMD -MF "${OBJECTDIR}/drivers/buzzer.o.d"        -g -omf=elf -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -O0 -msmart-io=1 -Wall -msfr-warn=off    -mdfp="${DFP_DIR}/xc16"
+	
+${OBJECTDIR}/games/Memorygame.o: games/Memorygame.c  .generated_files/flags/default/c2cbcc3a13316830acd7d46ef0b486f3b50e336c .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+	@${MKDIR} "${OBJECTDIR}/games" 
+	@${RM} ${OBJECTDIR}/games/Memorygame.o.d 
+	@${RM} ${OBJECTDIR}/games/Memorygame.o 
+	${MP_CC} $(MP_EXTRA_CC_PRE)  games/Memorygame.c  -o ${OBJECTDIR}/games/Memorygame.o  -c -mcpu=$(MP_PROCESSOR_OPTION)  -MP -MMD -MF "${OBJECTDIR}/games/Memorygame.o.d"        -g -omf=elf -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -O0 -msmart-io=1 -Wall -msfr-warn=off    -mdfp="${DFP_DIR}/xc16"
 	
 endif
 

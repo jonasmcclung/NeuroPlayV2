@@ -11,11 +11,13 @@
         <itemPath>drivers/buttons.h</itemPath>
         <itemPath>drivers/leds.h</itemPath>
         <itemPath>drivers/neopixel.h</itemPath>
+        <itemPath>drivers/buzzer.h</itemPath>
       </logicalFolder>
       <logicalFolder name="f2" displayName="games" projectFiles="true">
         <itemPath>games/stop_the_watch.h</itemPath>
         <itemPath>games/snake.h</itemPath>
         <itemPath>games/snake_app.h</itemPath>
+        <itemPath>games/Memorygameheader.h</itemPath>
       </logicalFolder>
       <logicalFolder name="f3" displayName="system" projectFiles="true">
         <itemPath>system/menu.h</itemPath>
@@ -46,11 +48,13 @@
         <itemPath>drivers/buttons.c</itemPath>
         <itemPath>drivers/leds.c</itemPath>
         <itemPath>drivers/neopixel.c</itemPath>
+        <itemPath>drivers/buzzer.c</itemPath>
       </logicalFolder>
       <logicalFolder name="f2" displayName="games" projectFiles="true">
         <itemPath>games/stop_the_watch.c</itemPath>
         <itemPath>games/snake.c</itemPath>
         <itemPath>games/snake_app.c</itemPath>
+        <itemPath>games/Memorygame.c</itemPath>
       </logicalFolder>
       <logicalFolder name="f3" displayName="system" projectFiles="true">
         <itemPath>system/menu.c</itemPath>

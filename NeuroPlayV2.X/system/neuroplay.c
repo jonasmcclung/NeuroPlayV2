@@ -4,9 +4,11 @@
 #include "../drivers/buttons.h"
 #include "../drivers/leds.h"
 #include "../drivers/neopixel.h"
+#include "../drivers/buzzer.h"
 
 #include "../drivers/joystick.h"
 #include "../games/snake_app.h"
+#include "../games/Memorygameheader.h"
 
 static NeuroPlayState console_state;
 
@@ -46,8 +48,12 @@ static void launch_selected_game(void)
             hardware_test_init();
             break;
 
-        case MENU_STOP_THE_WATCH:
         case MENU_MEMORY_GAME:
+            console_state = NEUROPLAY_STATE_MEMORY;
+            memory_game_init();
+            break;
+
+        case MENU_STOP_THE_WATCH:
 
             console_state = NEUROPLAY_STATE_UNAVAILABLE;
 
@@ -67,6 +73,7 @@ void neuroplay_init(void)
     buttons_init();
     leds_init();
     neopixel_init();
+    buzzer_init();
     short_press_count = 0;
     long_press_count = 0;
 
@@ -99,6 +106,8 @@ void neuroplay_update(uint16_t delta_ms)
         {
             if (console_state == NEUROPLAY_STATE_HARDWARE_TEST)
                 hardware_test_exit();
+            if (console_state == NEUROPLAY_STATE_MEMORY)
+                memory_game_exit();
 
             return_to_menu();
         }
@@ -130,6 +139,10 @@ void neuroplay_update(uint16_t delta_ms)
                 short_press
             );
 
+            break;
+
+        case NEUROPLAY_STATE_MEMORY:
+            memory_game_update(short_press);
             break;
 
         case NEUROPLAY_STATE_HARDWARE_TEST:
