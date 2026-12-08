@@ -7,7 +7,8 @@ typedef enum
 {
     NEUROPLAY_STATE_MENU = 0,
     NEUROPLAY_STATE_SNAKE,
-    NEUROPLAY_STATE_UNAVAILABLE
+    NEUROPLAY_STATE_UNAVAILABLE,
+    NEUROPLAY_STATE_HARDWARE_TEST
 } NeuroPlayState;
 
 void neuroplay_init(void);

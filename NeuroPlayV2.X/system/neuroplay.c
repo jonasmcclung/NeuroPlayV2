@@ -1,5 +1,8 @@
 #include "neuroplay.h"
 #include "menu.h"
+#include "hardware_test.h"
+#include "../drivers/buttons.h"
+#include "../drivers/leds.h"
 
 #include "../drivers/joystick.h"
 #include "../games/snake_app.h"
@@ -37,11 +40,14 @@ static void launch_selected_game(void)
 
             break;
 
+        case MENU_HARDWARE_TEST:
+            console_state = NEUROPLAY_STATE_HARDWARE_TEST;
+            hardware_test_init();
+            break;
+
         case MENU_STOP_THE_WATCH:
         case MENU_MEMORY_GAME:
 
-            // Reserve menu entries without introducing
-            // dependencies on unfinished teammate code.
             console_state = NEUROPLAY_STATE_UNAVAILABLE;
 
             menu_draw_unavailable(selected);
@@ -57,6 +63,8 @@ static void launch_selected_game(void)
 
 void neuroplay_init(void)
 {
+    buttons_init();
+    leds_init();
     short_press_count = 0;
     long_press_count = 0;
 
@@ -71,10 +79,8 @@ void neuroplay_update(uint16_t delta_ms)
     uint8_t short_press;
     uint8_t long_press;
 
-    // The console exclusively owns button polling and
-    // event consumption. Games receive events rather
-    // than competing for access to the button driver.
     joystick_poll_button();
+    buttons_poll();
 
     short_press = joystick_button_pressed();
     long_press = joystick_button_long_pressed();
@@ -85,13 +91,13 @@ void neuroplay_update(uint16_t delta_ms)
     if (long_press)
         long_press_count++;
 
-    // Global exit takes priority over game-specific input.
-    // Returning immediately prevents the exit event from
-    // also launching a game from the newly displayed menu.
     if (long_press)
     {
         if (console_state != NEUROPLAY_STATE_MENU)
         {
+            if (console_state == NEUROPLAY_STATE_HARDWARE_TEST)
+                hardware_test_exit();
+
             return_to_menu();
         }
 
@@ -104,8 +110,6 @@ void neuroplay_update(uint16_t delta_ms)
     {
         case NEUROPLAY_STATE_MENU:
 
-            // Launch the displayed selection before
-            // processing any simultaneous axis movement.
             if (short_press)
             {
                 launch_selected_game();
@@ -124,6 +128,10 @@ void neuroplay_update(uint16_t delta_ms)
                 short_press
             );
 
+            break;
+
+        case NEUROPLAY_STATE_HARDWARE_TEST:
+            hardware_test_update(short_press);
             break;
 
         case NEUROPLAY_STATE_UNAVAILABLE:

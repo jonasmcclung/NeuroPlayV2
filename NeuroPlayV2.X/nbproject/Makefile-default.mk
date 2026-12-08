@@ -51,17 +51,17 @@ OBJECTDIR=build/${CND_CONF}/${IMAGE_TYPE}
 DISTDIR=dist/${CND_CONF}/${IMAGE_TYPE}
 
 # Source Files Quoted if spaced
-SOURCEFILES_QUOTED_IF_SPACED=drivers/oled.c drivers/joystick.c drivers/i2c.c games/stop_the_watch.c games/snake.c games/snake_app.c system/menu.c system/timer.c system/graphics.c system/neuroplay.c main.c
+SOURCEFILES_QUOTED_IF_SPACED=drivers/oled.c drivers/joystick.c drivers/i2c.c games/stop_the_watch.c games/snake.c games/snake_app.c system/menu.c system/timer.c system/graphics.c system/neuroplay.c main.c drivers/buttons.c drivers/leds.c system/hardware_test.c
 
 # Object Files Quoted if spaced
-OBJECTFILES_QUOTED_IF_SPACED=${OBJECTDIR}/drivers/oled.o ${OBJECTDIR}/drivers/joystick.o ${OBJECTDIR}/drivers/i2c.o ${OBJECTDIR}/games/stop_the_watch.o ${OBJECTDIR}/games/snake.o ${OBJECTDIR}/games/snake_app.o ${OBJECTDIR}/system/menu.o ${OBJECTDIR}/system/timer.o ${OBJECTDIR}/system/graphics.o ${OBJECTDIR}/system/neuroplay.o ${OBJECTDIR}/main.o
-POSSIBLE_DEPFILES=${OBJECTDIR}/drivers/oled.o.d ${OBJECTDIR}/drivers/joystick.o.d ${OBJECTDIR}/drivers/i2c.o.d ${OBJECTDIR}/games/stop_the_watch.o.d ${OBJECTDIR}/games/snake.o.d ${OBJECTDIR}/games/snake_app.o.d ${OBJECTDIR}/system/menu.o.d ${OBJECTDIR}/system/timer.o.d ${OBJECTDIR}/system/graphics.o.d ${OBJECTDIR}/system/neuroplay.o.d ${OBJECTDIR}/main.o.d
+OBJECTFILES_QUOTED_IF_SPACED=${OBJECTDIR}/drivers/oled.o ${OBJECTDIR}/drivers/joystick.o ${OBJECTDIR}/drivers/i2c.o ${OBJECTDIR}/games/stop_the_watch.o ${OBJECTDIR}/games/snake.o ${OBJECTDIR}/games/snake_app.o ${OBJECTDIR}/system/menu.o ${OBJECTDIR}/system/timer.o ${OBJECTDIR}/system/graphics.o ${OBJECTDIR}/system/neuroplay.o ${OBJECTDIR}/main.o ${OBJECTDIR}/drivers/buttons.o ${OBJECTDIR}/drivers/leds.o ${OBJECTDIR}/system/hardware_test.o
+POSSIBLE_DEPFILES=${OBJECTDIR}/drivers/oled.o.d ${OBJECTDIR}/drivers/joystick.o.d ${OBJECTDIR}/drivers/i2c.o.d ${OBJECTDIR}/games/stop_the_watch.o.d ${OBJECTDIR}/games/snake.o.d ${OBJECTDIR}/games/snake_app.o.d ${OBJECTDIR}/system/menu.o.d ${OBJECTDIR}/system/timer.o.d ${OBJECTDIR}/system/graphics.o.d ${OBJECTDIR}/system/neuroplay.o.d ${OBJECTDIR}/main.o.d ${OBJECTDIR}/drivers/buttons.o.d ${OBJECTDIR}/drivers/leds.o.d ${OBJECTDIR}/system/hardware_test.o.d
 
 # Object Files
-OBJECTFILES=${OBJECTDIR}/drivers/oled.o ${OBJECTDIR}/drivers/joystick.o ${OBJECTDIR}/drivers/i2c.o ${OBJECTDIR}/games/stop_the_watch.o ${OBJECTDIR}/games/snake.o ${OBJECTDIR}/games/snake_app.o ${OBJECTDIR}/system/menu.o ${OBJECTDIR}/system/timer.o ${OBJECTDIR}/system/graphics.o ${OBJECTDIR}/system/neuroplay.o ${OBJECTDIR}/main.o
+OBJECTFILES=${OBJECTDIR}/drivers/oled.o ${OBJECTDIR}/drivers/joystick.o ${OBJECTDIR}/drivers/i2c.o ${OBJECTDIR}/games/stop_the_watch.o ${OBJECTDIR}/games/snake.o ${OBJECTDIR}/games/snake_app.o ${OBJECTDIR}/system/menu.o ${OBJECTDIR}/system/timer.o ${OBJECTDIR}/system/graphics.o ${OBJECTDIR}/system/neuroplay.o ${OBJECTDIR}/main.o ${OBJECTDIR}/drivers/buttons.o ${OBJECTDIR}/drivers/leds.o ${OBJECTDIR}/system/hardware_test.o
 
 # Source Files
-SOURCEFILES=drivers/oled.c drivers/joystick.c drivers/i2c.c games/stop_the_watch.c games/snake.c games/snake_app.c system/menu.c system/timer.c system/graphics.c system/neuroplay.c main.c
+SOURCEFILES=drivers/oled.c drivers/joystick.c drivers/i2c.c games/stop_the_watch.c games/snake.c games/snake_app.c system/menu.c system/timer.c system/graphics.c system/neuroplay.c main.c drivers/buttons.c drivers/leds.c system/hardware_test.c
 
 
 
@@ -155,6 +155,24 @@ ${OBJECTDIR}/main.o: main.c  .generated_files/flags/default/483f2f62dcdfd245f479
 	@${RM} ${OBJECTDIR}/main.o 
 	${MP_CC} $(MP_EXTRA_CC_PRE)  main.c  -o ${OBJECTDIR}/main.o  -c -mcpu=$(MP_PROCESSOR_OPTION)  -MP -MMD -MF "${OBJECTDIR}/main.o.d"      -g -D__DEBUG -D__MPLAB_DEBUGGER_SNAP=1    -omf=elf -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -O0 -msmart-io=1 -Wall -msfr-warn=off    -mdfp="${DFP_DIR}/xc16"
 	
+${OBJECTDIR}/drivers/buttons.o: drivers/buttons.c  .generated_files/flags/default/e168fb52d5d8c523050feb42dfdafd69d937e92e .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+	@${MKDIR} "${OBJECTDIR}/drivers" 
+	@${RM} ${OBJECTDIR}/drivers/buttons.o.d 
+	@${RM} ${OBJECTDIR}/drivers/buttons.o 
+	${MP_CC} $(MP_EXTRA_CC_PRE)  drivers/buttons.c  -o ${OBJECTDIR}/drivers/buttons.o  -c -mcpu=$(MP_PROCESSOR_OPTION)  -MP -MMD -MF "${OBJECTDIR}/drivers/buttons.o.d"      -g -D__DEBUG -D__MPLAB_DEBUGGER_SNAP=1    -omf=elf -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -O0 -msmart-io=1 -Wall -msfr-warn=off    -mdfp="${DFP_DIR}/xc16"
+	
+${OBJECTDIR}/drivers/leds.o: drivers/leds.c  .generated_files/flags/default/b5f9b92e277fac5def086d1b670acc6a1ea939cb .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+	@${MKDIR} "${OBJECTDIR}/drivers" 
+	@${RM} ${OBJECTDIR}/drivers/leds.o.d 
+	@${RM} ${OBJECTDIR}/drivers/leds.o 
+	${MP_CC} $(MP_EXTRA_CC_PRE)  drivers/leds.c  -o ${OBJECTDIR}/drivers/leds.o  -c -mcpu=$(MP_PROCESSOR_OPTION)  -MP -MMD -MF "${OBJECTDIR}/drivers/leds.o.d"      -g -D__DEBUG -D__MPLAB_DEBUGGER_SNAP=1    -omf=elf -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -O0 -msmart-io=1 -Wall -msfr-warn=off    -mdfp="${DFP_DIR}/xc16"
+	
+${OBJECTDIR}/system/hardware_test.o: system/hardware_test.c  .generated_files/flags/default/21de13f29a4348f3e00e25b833be5449406b78e0 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+	@${MKDIR} "${OBJECTDIR}/system" 
+	@${RM} ${OBJECTDIR}/system/hardware_test.o.d 
+	@${RM} ${OBJECTDIR}/system/hardware_test.o 
+	${MP_CC} $(MP_EXTRA_CC_PRE)  system/hardware_test.c  -o ${OBJECTDIR}/system/hardware_test.o  -c -mcpu=$(MP_PROCESSOR_OPTION)  -MP -MMD -MF "${OBJECTDIR}/system/hardware_test.o.d"      -g -D__DEBUG -D__MPLAB_DEBUGGER_SNAP=1    -omf=elf -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -O0 -msmart-io=1 -Wall -msfr-warn=off    -mdfp="${DFP_DIR}/xc16"
+	
 else
 ${OBJECTDIR}/drivers/oled.o: drivers/oled.c  .generated_files/flags/default/393bd4dc23c4b82fc1ba341b1630b35481ad950d .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
 	@${MKDIR} "${OBJECTDIR}/drivers" 
@@ -221,6 +239,24 @@ ${OBJECTDIR}/main.o: main.c  .generated_files/flags/default/234be6700eb3cc6af206
 	@${RM} ${OBJECTDIR}/main.o.d 
 	@${RM} ${OBJECTDIR}/main.o 
 	${MP_CC} $(MP_EXTRA_CC_PRE)  main.c  -o ${OBJECTDIR}/main.o  -c -mcpu=$(MP_PROCESSOR_OPTION)  -MP -MMD -MF "${OBJECTDIR}/main.o.d"        -g -omf=elf -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -O0 -msmart-io=1 -Wall -msfr-warn=off    -mdfp="${DFP_DIR}/xc16"
+	
+${OBJECTDIR}/drivers/buttons.o: drivers/buttons.c  .generated_files/flags/default/7dd2589f9c976918aff6c8c0111d1c82b827900e .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+	@${MKDIR} "${OBJECTDIR}/drivers" 
+	@${RM} ${OBJECTDIR}/drivers/buttons.o.d 
+	@${RM} ${OBJECTDIR}/drivers/buttons.o 
+	${MP_CC} $(MP_EXTRA_CC_PRE)  drivers/buttons.c  -o ${OBJECTDIR}/drivers/buttons.o  -c -mcpu=$(MP_PROCESSOR_OPTION)  -MP -MMD -MF "${OBJECTDIR}/drivers/buttons.o.d"        -g -omf=elf -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -O0 -msmart-io=1 -Wall -msfr-warn=off    -mdfp="${DFP_DIR}/xc16"
+	
+${OBJECTDIR}/drivers/leds.o: drivers/leds.c  .generated_files/flags/default/4d3ff0332736be1c3f5117db8dacee2d52b9c124 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+	@${MKDIR} "${OBJECTDIR}/drivers" 
+	@${RM} ${OBJECTDIR}/drivers/leds.o.d 
+	@${RM} ${OBJECTDIR}/drivers/leds.o 
+	${MP_CC} $(MP_EXTRA_CC_PRE)  drivers/leds.c  -o ${OBJECTDIR}/drivers/leds.o  -c -mcpu=$(MP_PROCESSOR_OPTION)  -MP -MMD -MF "${OBJECTDIR}/drivers/leds.o.d"        -g -omf=elf -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -O0 -msmart-io=1 -Wall -msfr-warn=off    -mdfp="${DFP_DIR}/xc16"
+	
+${OBJECTDIR}/system/hardware_test.o: system/hardware_test.c  .generated_files/flags/default/2b8b9e14f22715632691b88a2b96e27e0ec2f4ed .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+	@${MKDIR} "${OBJECTDIR}/system" 
+	@${RM} ${OBJECTDIR}/system/hardware_test.o.d 
+	@${RM} ${OBJECTDIR}/system/hardware_test.o 
+	${MP_CC} $(MP_EXTRA_CC_PRE)  system/hardware_test.c  -o ${OBJECTDIR}/system/hardware_test.o  -c -mcpu=$(MP_PROCESSOR_OPTION)  -MP -MMD -MF "${OBJECTDIR}/system/hardware_test.o.d"        -g -omf=elf -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -O0 -msmart-io=1 -Wall -msfr-warn=off    -mdfp="${DFP_DIR}/xc16"
 	
 endif
 

@@ -8,6 +8,7 @@ typedef enum
     MENU_SNAKE = 0,
     MENU_STOP_THE_WATCH,
     MENU_MEMORY_GAME,
+    MENU_HARDWARE_TEST,
     MENU_GAME_COUNT
 } MenuGame;
 

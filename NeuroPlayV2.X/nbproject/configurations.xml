@@ -8,6 +8,8 @@
         <itemPath>drivers/joystick.h</itemPath>
         <itemPath>drivers/oled.h</itemPath>
         <itemPath>drivers/i2c.h</itemPath>
+        <itemPath>drivers/buttons.h</itemPath>
+        <itemPath>drivers/leds.h</itemPath>
       </logicalFolder>
       <logicalFolder name="f2" displayName="games" projectFiles="true">
         <itemPath>games/stop_the_watch.h</itemPath>
@@ -19,6 +21,7 @@
         <itemPath>system/timer.h</itemPath>
         <itemPath>system/graphics.h</itemPath>
         <itemPath>system/neuroplay.h</itemPath>
+        <itemPath>system/hardware_test.h</itemPath>
       </logicalFolder>
     </logicalFolder>
     <logicalFolder name="ExternalFiles"
@@ -39,6 +42,8 @@
         <itemPath>drivers/oled.c</itemPath>
         <itemPath>drivers/joystick.c</itemPath>
         <itemPath>drivers/i2c.c</itemPath>
+        <itemPath>drivers/buttons.c</itemPath>
+        <itemPath>drivers/leds.c</itemPath>
       </logicalFolder>
       <logicalFolder name="f2" displayName="games" projectFiles="true">
         <itemPath>games/stop_the_watch.c</itemPath>
@@ -50,6 +55,7 @@
         <itemPath>system/timer.c</itemPath>
         <itemPath>system/graphics.c</itemPath>
         <itemPath>system/neuroplay.c</itemPath>
+        <itemPath>system/hardware_test.c</itemPath>
       </logicalFolder>
       <itemPath>main.c</itemPath>
     </logicalFolder>

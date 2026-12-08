@@ -9,7 +9,8 @@ static const char * const game_names[MENU_GAME_COUNT] =
 {
     "SNAKE",
     "STOP THE WATCH",
-    "MEMORY GAME"
+    "MEMORY GAME",
+    "HARDWARE TEST"
 };
 
 static MenuGame selected_game = MENU_SNAKE;
@@ -115,7 +116,7 @@ void menu_draw(void)
 
     for (i = 0; i < MENU_GAME_COUNT; i++)
     {
-        y = 23 + i * 9;
+        y = 19 + i * 9;
 
         draw_centered_text(y, game_names[i]);
 
@@ -126,8 +127,7 @@ void menu_draw(void)
         }
     }
 
-    draw_centered_text(51, "UP DOWN TO SELECT");
-    draw_centered_text(58, "PRESS SEL TO OPEN");
+    draw_centered_text(56, "PRESS SEL TO OPEN");
 
     gfx_update();
 }
