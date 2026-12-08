@@ -9,6 +9,8 @@ typedef enum
     MENU_STOP_THE_WATCH,
     MENU_MEMORY_GAME,
     MENU_HARDWARE_TEST,
+    MENU_REACTION,
+    MENU_QUICKDRAW,
     MENU_GAME_COUNT
 } MenuGame;
 

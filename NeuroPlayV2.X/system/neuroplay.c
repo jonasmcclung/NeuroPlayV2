@@ -9,6 +9,8 @@
 #include "../drivers/joystick.h"
 #include "../games/snake_app.h"
 #include "../games/Memorygameheader.h"
+#include "../games/reaction.h"
+#include "../games/quickdraw.h"
 
 static NeuroPlayState console_state;
 
@@ -51,6 +53,16 @@ static void launch_selected_game(void)
         case MENU_MEMORY_GAME:
             console_state = NEUROPLAY_STATE_MEMORY;
             memory_game_init();
+            break;
+
+        case MENU_REACTION:
+            console_state = NEUROPLAY_STATE_REACTION;
+            reaction_init();
+            break;
+
+        case MENU_QUICKDRAW:
+            console_state = NEUROPLAY_STATE_QUICKDRAW;
+            quickdraw_init();
             break;
 
         case MENU_STOP_THE_WATCH:
@@ -108,6 +120,10 @@ void neuroplay_update(uint16_t delta_ms)
                 hardware_test_exit();
             if (console_state == NEUROPLAY_STATE_MEMORY)
                 memory_game_exit();
+            if (console_state == NEUROPLAY_STATE_REACTION)
+                reaction_exit();
+            if (console_state == NEUROPLAY_STATE_QUICKDRAW)
+                quickdraw_exit();
 
             return_to_menu();
         }
@@ -139,6 +155,14 @@ void neuroplay_update(uint16_t delta_ms)
                 short_press
             );
 
+            break;
+
+        case NEUROPLAY_STATE_REACTION:
+            reaction_update(short_press);
+            break;
+
+        case NEUROPLAY_STATE_QUICKDRAW:
+            quickdraw_update(short_press);
             break;
 
         case NEUROPLAY_STATE_MEMORY:

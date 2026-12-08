@@ -10,13 +10,16 @@ static const char * const game_names[MENU_GAME_COUNT] =
     "SNAKE",
     "STOP THE WATCH",
     "MEMORY GAME",
-    "HARDWARE TEST"
+    "HARDWARE TEST",
+    "REACTION TIME",
+    "QUICK DRAW"
 };
 
 static MenuGame selected_game = MENU_SNAKE;
 
 // Require neutral joystick position between selections.
 static uint8_t navigation_ready = 0;
+static uint8_t first_visible;
 
 static void draw_centered_text(uint16_t y,
                                const char *text)
@@ -114,9 +117,12 @@ void menu_draw(void)
     draw_centered_text(4, "NEUROPLAY");
     draw_centered_text(13, "SELECT GAME");
 
-    for (i = 0; i < MENU_GAME_COUNT; i++)
+    if (selected_game < first_visible) first_visible = selected_game;
+    if (selected_game >= first_visible + 4u) first_visible = selected_game - 3u;
+
+    for (i = first_visible; i < MENU_GAME_COUNT && i < first_visible + 4u; i++)
     {
-        y = 19 + i * 9;
+        y = 19 + (i - first_visible) * 9;
 
         draw_centered_text(y, game_names[i]);
 

@@ -3,7 +3,8 @@ build/default/debug/system/neuroplay.o: system/neuroplay.c \
  system/../drivers/buttons.h system/../drivers/leds.h \
  system/../drivers/neopixel.h system/../drivers/buzzer.h \
  system/../drivers/joystick.h system/../games/snake_app.h \
- system/../games/Memorygameheader.h
+ system/../games/Memorygameheader.h system/../games/reaction.h \
+ system/../games/quickdraw.h
 
 system/neuroplay.h:
 
@@ -24,3 +25,7 @@ system/../drivers/joystick.h:
 system/../games/snake_app.h:
 
 system/../games/Memorygameheader.h:
+
+system/../games/reaction.h:
+
+system/../games/quickdraw.h:

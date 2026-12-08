@@ -18,6 +18,8 @@
         <itemPath>games/snake.h</itemPath>
         <itemPath>games/snake_app.h</itemPath>
         <itemPath>games/Memorygameheader.h</itemPath>
+        <itemPath>games/reaction.h</itemPath>
+        <itemPath>games/quickdraw.h</itemPath>
       </logicalFolder>
       <logicalFolder name="f3" displayName="system" projectFiles="true">
         <itemPath>system/menu.h</itemPath>
@@ -55,6 +57,8 @@
         <itemPath>games/snake.c</itemPath>
         <itemPath>games/snake_app.c</itemPath>
         <itemPath>games/Memorygame.c</itemPath>
+        <itemPath>games/reaction.c</itemPath>
+        <itemPath>games/quickdraw.c</itemPath>
       </logicalFolder>
       <logicalFolder name="f3" displayName="system" projectFiles="true">
         <itemPath>system/menu.c</itemPath>
