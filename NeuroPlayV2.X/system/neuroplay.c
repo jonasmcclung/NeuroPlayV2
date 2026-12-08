@@ -3,6 +3,7 @@
 #include "hardware_test.h"
 #include "../drivers/buttons.h"
 #include "../drivers/leds.h"
+#include "../drivers/neopixel.h"
 
 #include "../drivers/joystick.h"
 #include "../games/snake_app.h"
@@ -65,6 +66,7 @@ void neuroplay_init(void)
 {
     buttons_init();
     leds_init();
+    neopixel_init();
     short_press_count = 0;
     long_press_count = 0;
 

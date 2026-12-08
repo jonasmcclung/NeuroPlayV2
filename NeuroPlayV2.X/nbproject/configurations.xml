@@ -10,6 +10,7 @@
         <itemPath>drivers/i2c.h</itemPath>
         <itemPath>drivers/buttons.h</itemPath>
         <itemPath>drivers/leds.h</itemPath>
+        <itemPath>drivers/neopixel.h</itemPath>
       </logicalFolder>
       <logicalFolder name="f2" displayName="games" projectFiles="true">
         <itemPath>games/stop_the_watch.h</itemPath>
@@ -44,6 +45,7 @@
         <itemPath>drivers/i2c.c</itemPath>
         <itemPath>drivers/buttons.c</itemPath>
         <itemPath>drivers/leds.c</itemPath>
+        <itemPath>drivers/neopixel.c</itemPath>
       </logicalFolder>
       <logicalFolder name="f2" displayName="games" projectFiles="true">
         <itemPath>games/stop_the_watch.c</itemPath>
