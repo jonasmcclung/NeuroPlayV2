@@ -1,8 +1,6 @@
 #include "graphics.h"
 #include "../drivers/oled.h"
 
-// Reserve space for statistics above the playing field
-// and a one-pixel border outside the logical game grid.
 #define HUD_HEIGHT 14
 #define BORDER_SIZE 1
 
@@ -13,8 +11,7 @@
     ((OLED_HEIGHT - HUD_HEIGHT - 2 * BORDER_SIZE) \
     / GFX_ROWS)
 
-// Use the smaller scaling factor to maintain square cells
-// regardless of the physical display's aspect ratio.
+// Keep gameplay cells square.
 #define CELL_SIZE \
     ((SCALE_X < SCALE_Y) ? SCALE_X : SCALE_Y)
 
@@ -32,12 +29,10 @@
 #error Display is too small for the game grid
 #endif
 
-// Each glyph occupies three columns and five rows.
-// The lowest three bits of each byte represent one row,
-// allowing all 36 alphanumeric glyphs to use only 180 bytes.
+// Three-by-five bitmap glyphs, stored one row per byte.
 static const uint8_t font[36][5] =
 {
-    // Digits 0-9
+
     {7, 5, 5, 5, 7},
     {2, 6, 2, 2, 7},
     {7, 1, 7, 4, 7},
@@ -49,7 +44,6 @@ static const uint8_t font[36][5] =
     {7, 5, 7, 5, 7},
     {7, 5, 7, 1, 7},
 
-    // Uppercase letters A-Z
     {2, 5, 7, 5, 5},
     {6, 5, 6, 5, 6},
     {7, 4, 4, 4, 7},
@@ -78,24 +72,20 @@ static const uint8_t font[36][5] =
     {7, 1, 2, 4, 7}
 };
 
-
 void gfx_init(void)
 {
     oled_init();
 }
-
 
 void gfx_clear(void)
 {
     oled_clear();
 }
 
-
 void gfx_update(void)
 {
     oled_update();
 }
-
 
 void gfx_draw_cell(int16_t x,
                    int16_t y,
@@ -110,8 +100,6 @@ void gfx_draw_cell(int16_t x,
         return;
     }
 
-    // Convert logical coordinates into physical pixels.
-    // Game code remains independent of display resolution.
     pixel_x = OFFSET_X + x * CELL_SIZE;
     pixel_y = OFFSET_Y + y * CELL_SIZE;
 
@@ -123,7 +111,6 @@ void gfx_draw_cell(int16_t x,
         color ? OLED_WHITE : OLED_BLACK
     );
 }
-
 
 void gfx_fill_rect(int16_t x,
                    int16_t y,
@@ -143,11 +130,16 @@ void gfx_fill_rect(int16_t x,
     }
 }
 
+void gfx_draw_screen_border(void)
+{
+    oled_fill_rect(0, 0, OLED_WIDTH, 1, OLED_WHITE);
+    oled_fill_rect(0, OLED_HEIGHT - 1, OLED_WIDTH, 1, OLED_WHITE);
+    oled_fill_rect(0, 0, 1, OLED_HEIGHT, OLED_WHITE);
+    oled_fill_rect(OLED_WIDTH - 1, 0, 1, OLED_HEIGHT, OLED_WHITE);
+}
 
 void gfx_draw_border(void)
 {
-    // Place the border outside the playable grid so
-    // existing game coordinates and collision rules remain valid.
 
     oled_fill_rect(
         OFFSET_X - 1,
@@ -182,7 +174,6 @@ void gfx_draw_border(void)
     );
 }
 
-
 void gfx_draw_cell_inset(int16_t x,
                          int16_t y,
                          uint8_t inset,
@@ -198,8 +189,6 @@ void gfx_draw_cell_inset(int16_t x,
         return;
     }
 
-    // Reduce the inset on smaller displays rather than
-    // allowing the rectangle dimensions to underflow.
     if (2u * inset >= CELL_SIZE)
     {
         inset = (CELL_SIZE - 1) / 2;
@@ -218,7 +207,6 @@ void gfx_draw_cell_inset(int16_t x,
         color ? OLED_WHITE : OLED_BLACK
     );
 }
-
 
 static void gfx_draw_char(uint16_t x,
                           uint16_t y,
@@ -256,8 +244,6 @@ static void gfx_draw_char(uint16_t x,
             }
         }
 
-        // Read glyph bits from most significant to least
-        // significant so characters render left to right.
         for (col = 0; col < 3; col++)
         {
             if (x + col < OLED_WIDTH &&
@@ -274,7 +260,6 @@ static void gfx_draw_char(uint16_t x,
     }
 }
 
-
 void gfx_draw_text(uint16_t x,
                    uint16_t y,
                    const char *text)
@@ -283,13 +268,10 @@ void gfx_draw_text(uint16_t x,
     {
         gfx_draw_char(x, y, *text);
 
-        // Three-pixel glyph width plus one blank column
-        // provides separation between adjacent characters.
         x += 4;
         text++;
     }
 }
-
 
 static void gfx_draw_number(uint16_t x,
                             uint16_t y,
@@ -298,9 +280,6 @@ static void gfx_draw_number(uint16_t x,
     char digits[5];
     uint8_t count = 0;
 
-    // Extract decimal digits without sprintf to avoid
-    // unnecessary formatted-I/O overhead on the PIC24.
-    // Five digits cover the full uint16_t range.
     do
     {
         digits[count++] = '0' + value % 10;
@@ -308,8 +287,6 @@ static void gfx_draw_number(uint16_t x,
     }
     while (value && count < sizeof(digits));
 
-    // Digits are extracted least-significant first,
-    // so render them in reverse order.
     while (count > 0)
     {
         gfx_draw_char(x, y, digits[--count]);
@@ -317,13 +294,10 @@ static void gfx_draw_number(uint16_t x,
     }
 }
 
-
 void gfx_draw_hud(uint16_t score,
                   uint8_t level)
 {
-    // Clear only the statistics area so shorter numeric
-    // values cannot leave old digits on the display.
-    // The playfield and border remain untouched.
+
     oled_fill_rect(
         0,
         0,

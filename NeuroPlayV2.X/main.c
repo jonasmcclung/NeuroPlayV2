@@ -1,12 +1,12 @@
-
 #include <xc.h>
 #include <stdint.h>
 
+#include "drivers/joystick.h"
 #include "drivers/i2c.h"
-#include "drivers/oled.h"
 
-#define FCY 16000000UL
-#include <libpic30.h>
+#include "system/graphics.h"
+#include "system/timer.h"
+#include "system/neuroplay.h"
 
 #pragma config ICS = PGx1
 #pragma config FWDTEN = OFF
@@ -22,71 +22,58 @@
 
 #pragma config I2C1SEL = PRI
 
-// Diagnostic variables accessible through the debugger.
-volatile uint8_t oled_detected = 0;
-volatile uint8_t detected_address = 0;
-volatile uint8_t test_stage = 0;
+#define INPUT_INTERVAL_MS 10UL
+#define MAX_UPDATE_DELTA_MS 1000UL
+
+volatile uint32_t system_time_ms = 0;
+volatile uint32_t application_updates = 0;
+volatile uint16_t last_delta_ms = 0;
 
 int main(void)
 {
+    uint32_t now;
+    uint32_t last_update;
+    uint32_t elapsed;
+
     CLKDIVbits.RCDIV = 0;
+
+    // joystick_init enables the analog axes.
     AD1PCFG = 0xFFFF;
 
+    joystick_init();
     i2c_init();
+    gfx_init();
 
-    __delay_ms(100);
+    timer_init();
 
-    if (i2c_probe(0x3C))
-    {
-        detected_address = 0x3C;
-        oled_detected = 1;
-    }
-    else if (i2c_probe(0x3D))
-    {
-        detected_address = 0x3D;
-        oled_detected = 1;
-    }
+    neuroplay_init();
 
-    if (!oled_detected)
-    {
-        while (1);
-    }
-
-    oled_init();
+    last_update = timer_millis();
 
     while (1)
     {
-        test_stage = 1;
+        now = timer_millis();
 
-        oled_fill(0xFF);
-        oled_update();
+        system_time_ms = now;
 
-        __delay_ms(1000);
+        // Unsigned subtraction handles timer rollover.
+        elapsed = now - last_update;
 
-        test_stage = 2;
+        if (elapsed >= INPUT_INTERVAL_MS)
+        {
+            last_update = now;
 
-        oled_clear();
-        oled_update();
+            if (elapsed > MAX_UPDATE_DELTA_MS)
+            {
+                elapsed = MAX_UPDATE_DELTA_MS;
+            }
 
-        __delay_ms(1000);
+            last_delta_ms = (uint16_t)elapsed;
 
-        test_stage = 3;
+            neuroplay_update(last_delta_ms);
 
-        // Verify display boundaries and pixel addressing.
-        oled_clear();
-
-        oled_fill_rect(0, 0, 128, 1, OLED_WHITE);
-        oled_fill_rect(0, 63, 128, 1, OLED_WHITE);
-        oled_fill_rect(0, 0, 1, 64, OLED_WHITE);
-        oled_fill_rect(127, 0, 1, 64, OLED_WHITE);
-
-        oled_fill_rect(16, 20, 24, 24, OLED_WHITE);
-        oled_fill_rect(52, 20, 24, 24, OLED_WHITE);
-        oled_fill_rect(88, 20, 24, 24, OLED_WHITE);
-
-        oled_update();
-
-        __delay_ms(4000);
+            application_updates++;
+        }
     }
 
     return 0;

@@ -14,9 +14,8 @@ static const char * const game_names[MENU_GAME_COUNT] =
 
 static MenuGame selected_game = MENU_SNAKE;
 
-// Require a neutral joystick position between selections.
+// Require neutral joystick position between selections.
 static uint8_t navigation_ready = 0;
-
 
 static void draw_centered_text(uint16_t y,
                                const char *text)
@@ -36,7 +35,6 @@ static void draw_centered_text(uint16_t y,
     if (count == 0)
         return;
 
-    // The final character does not require trailing spacing.
     width = count * UI_CHAR_WIDTH - 1;
 
     if (width >= UI_WIDTH)
@@ -47,16 +45,13 @@ static void draw_centered_text(uint16_t y,
     gfx_draw_text(x, y, text);
 }
 
-
 void menu_init(void)
 {
-    // Preserve the previous selection when returning
-    // from a game, but require the joystick to be released.
+
     navigation_ready = 0;
 
     menu_draw();
 }
-
 
 void menu_update(void)
 {
@@ -75,7 +70,7 @@ void menu_update(void)
 
     if (direction == JOY_UP)
     {
-        // Wrap from the first game to the last.
+
         if (selected_game == MENU_SNAKE)
         {
             selected_game =
@@ -107,26 +102,23 @@ void menu_update(void)
     menu_draw();
 }
 
-
 void menu_draw(void)
 {
     uint8_t i;
     uint16_t y;
 
     gfx_clear();
-    gfx_draw_border();
+    gfx_draw_screen_border();
 
     draw_centered_text(4, "NEUROPLAY");
-    draw_centered_text(23, "SELECT GAME");
+    draw_centered_text(13, "SELECT GAME");
 
     for (i = 0; i < MENU_GAME_COUNT; i++)
     {
-        y = 36 + i * 18;
+        y = 23 + i * 9;
 
         draw_centered_text(y, game_names[i]);
 
-        // Colons act as selection markers because the
-        // current bitmap font does not include arrow glyphs.
         if (i == selected_game)
         {
             gfx_draw_text(12, y, ":");
@@ -134,20 +126,16 @@ void menu_draw(void)
         }
     }
 
-    draw_centered_text(98, "UP DOWN TO SELECT");
-    draw_centered_text(111, "PRESS SEL TO OPEN");
+    draw_centered_text(51, "UP DOWN TO SELECT");
+    draw_centered_text(58, "PRESS SEL TO OPEN");
 
-    // Redraw only after navigation or a state transition.
-    // The display remains unchanged between input events.
     gfx_update();
 }
-
 
 MenuGame menu_get_selected(void)
 {
     return selected_game;
 }
-
 
 void menu_draw_unavailable(MenuGame game)
 {
@@ -155,15 +143,15 @@ void menu_draw_unavailable(MenuGame game)
         return;
 
     gfx_clear();
-    gfx_draw_border();
+    gfx_draw_screen_border();
 
     draw_centered_text(4, "NEUROPLAY");
 
-    draw_centered_text(36, game_names[game]);
-    draw_centered_text(57, "COMING SOON");
+    draw_centered_text(20, game_names[game]);
+    draw_centered_text(31, "COMING SOON");
 
-    draw_centered_text(90, "PRESS SEL");
-    draw_centered_text(102, "TO RETURN");
+    draw_centered_text(45, "PRESS SEL");
+    draw_centered_text(54, "TO RETURN");
 
     gfx_update();
 }

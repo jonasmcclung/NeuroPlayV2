@@ -3,8 +3,8 @@
 
 #include <stdint.h>
 
-#define GFX_COLS 16
-#define GFX_ROWS 16
+#define GFX_COLS 20
+#define GFX_ROWS 8
 
 #define GFX_BLACK 0
 #define GFX_WHITE 1
@@ -24,6 +24,7 @@ void gfx_fill_rect(int16_t x,
                    uint8_t color);
 
 void gfx_draw_border(void);
+void gfx_draw_screen_border(void);
 
 void gfx_draw_cell_inset(int16_t x,
                          int16_t y,
